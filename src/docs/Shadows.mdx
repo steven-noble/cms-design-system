@@ -1,0 +1,44 @@
+import { Meta } from '@storybook/blocks';
+
+<Meta title="Design System/Shadows" />
+
+# Shadows & elevation
+
+The kit is mostly flat: elements are separated by 1px borders, not shadow. There is one shadow token, used only for elements that float above the page.
+
+## Token
+
+| Theme | `--shadow` |
+| --- | --- |
+| Light | `0 1px 2px rgba(0,0,0,.04), 0 8px 24px rgba(0,0,0,.08)` |
+| Dark | `0 1px 2px rgba(0,0,0,.5), 0 12px 32px rgba(0,0,0,.5)` |
+
+Dark shadows are far stronger because a soft shadow barely shows on a near-black page.
+
+## Elevation levels
+
+| Level | Treatment | Elements |
+| --- | --- | --- |
+| 0, flat | `1px solid var(--border)` | Cards, tables, inputs, panels |
+| 1, hover lift | `--shadow` on `:hover` | Media tiles, board cards |
+| 2, floating | `--shadow` | Menus, dialogs, toasts, chart tooltips, the mobile sidebar |
+| Backdrop | `rgba(0,0,0,.45)` and `blur(2px)` | Behind modal dialogs |
+
+## Rings and insets (not elevation)
+
+| Shadow | Purpose |
+| --- | --- |
+| `0 0 0 3px var(--ring)` | **Focus ring.** Used by every focusable control. |
+| `inset 0 0 0 1px var(--border)` | “Selected” rows and nav items (`.nav-item.active`, `.q-li.on`, `.ib-item.on`) |
+| `inset 0 0 0 1px var(--border-strong)` | Selected tree node |
+| `inset 3px 0 0 var(--amber-fg)` | Flagged board card |
+| `0 1px 2px rgba(0,0,0,.08), inset 0 0 0 1px var(--border)` | Pressed segmented-control button |
+
+## One shadow only
+
+There is no `--shadow-lg`. The tag-picker suggestion list used to reference it with a light-mode fallback. It now uses `--shadow` like every other floating layer, so it adapts in dark mode.
+
+## Don’t
+
+- Don’t put a shadow on static cards to make them stand out. Use layout and headings instead.
+- Don’t use a shadow to show focus. Use the ring.

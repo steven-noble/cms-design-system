@@ -1,0 +1,38 @@
+/* account security */
+.sec-alert{display:flex;align-items:flex-start;gap:12px;margin-bottom:14px;padding:13px 16px;border-radius:10px;background:var(--red-bg);color:var(--red-fg);font-size:13.5px}
+.sec-alert>svg{flex:none;width:18px;height:18px;margin-top:1px}
+.sec-alert>div{display:grid;flex:1;gap:3px;min-width:0}
+.sec-alert b{font-weight:600}
+.sec-alert span{color:var(--text-2)}
+.sec-alert .btn{flex:none;align-self:center}
+.sec-alert.amber{background:var(--amber-bg);color:var(--amber-fg)}
+.sec-stats{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin-bottom:16px}
+.sec-stats .card{display:grid;align-content:start;gap:1px;padding:14px 16px}
+.sec-stats .sub{font-size:12px}
+.sec-stats b{font-size:22px;font-weight:600;letter-spacing:-.02em}
+.sec-stats .warn b{color:var(--amber-fg)}
+.sec-stats a{color:inherit}
+.sec-grid{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:16px;align-items:start}
+.sec-sessions{margin:0;padding:0;list-style:none}
+.sec-sessions li{display:flex;align-items:flex-start;gap:12px;padding:14px 18px;border-top:1px solid var(--border)}
+.sec-sessions li:first-child{border-top:0}
+.sec-sessions li.risky{background:var(--red-bg)}
+.sec-sessions .btn{flex:none}
+.sec-s-main{display:grid;flex:1;gap:2px;min-width:0;font-size:13px}
+.sec-s-main b{font-weight:500}
+.sec-s-risk{display:flex;align-items:center;gap:6px;margin-top:4px;color:var(--red-fg);font-size:12.5px;font-weight:500}
+.sec-s-risk svg{width:14px;height:14px}
+.sec-dl{display:grid;gap:9px;margin:10px 0 0;font-size:13px}
+.sec-dl div{display:flex;justify-content:space-between;gap:10px}
+.sec-dl dt{color:var(--muted)}
+.sec-dl dd{margin:0;text-align:right}
+.sec-acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px;padding-top:14px;border-top:1px solid var(--border)}
+.sec-note{display:flex;gap:10px;margin-bottom:14px;padding:12px 16px;border:1px solid var(--border);border-radius:10px;background:var(--surface-2);font-size:13.5px;color:var(--text-2)}
+.sec-note svg{flex:none;width:15px;height:15px;margin-top:2px;color:var(--muted)}
+.sec-preview:empty{display:none}
+.sec-preview .sec-alert{margin-bottom:8px}
+.sec-warn{color:var(--red-fg);font-weight:600}
+td .badge svg{width:12px;height:12px}
+@media (max-width:1200px){.sec-stats{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:900px){.sec-grid{grid-template-columns:1fr}}
+@media (max-width:700px){.sec-stats{grid-template-columns:1fr 1fr}.sec-alert{flex-wrap:wrap}.sec-alert .btn{margin-left:30px}}

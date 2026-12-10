@@ -1,0 +1,24 @@
+{
+  "name": "cms-design-system",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "CMS components, broken out into a Storybook design system.",
+  "scripts": {
+    "storybook": "storybook dev -p 6006",
+    "sb": "storybook dev -p 6006",
+    "build-storybook": "storybook build",
+  },
+  "devDependencies": {
+    "@storybook/addon-a11y": "8.6.14",
+    "@storybook/addon-docs": "^8.6.14",
+    "@storybook/addon-essentials": "8.6.14",
+    "@storybook/blocks": "8.6.14",
+    "@storybook/html": "8.6.14",
+    "@storybook/html-vite": "8.6.14",
+    "@storybook/preview-api": "^8.6.14",
+    "remark-gfm": "^4.0.1",
+    "storybook": "8.6.14",
+    "vite": "6.3.5"
+  }
+}

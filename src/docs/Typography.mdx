@@ -1,0 +1,63 @@
+import { Meta } from '@storybook/blocks';
+
+<Meta title="Design System/Typography" />
+
+# Typography
+
+## Font stack
+
+| Role | Family | Loaded weights |
+| --- | --- | --- |
+| UI | `Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif` | 400, 500, 600, 700 |
+| Code, IDs, URLs, keys | `"JetBrains Mono", ui-monospace, monospace` | 400, 500 |
+
+Both come from Google Fonts (see `.storybook/preview-head.html`). The body turns on Inter’s `cv11` and `ss01` features for single-storey *a* and straighter digits. Text is antialiased on macOS.
+
+## Base
+
+`body` is **14px / 1.5**. Controls (`.btn`, `.input`, `.chip`) set their own size so they line up regardless of context.
+
+## Scale in use
+
+The kit has no named type tokens, but in practice it sticks to a short list of sizes. Use these and nothing in between.
+
+| Size | Weight | Where |
+| --- | --- | --- |
+| 40px | 700 | Site preview hero stats (public site only) |
+| 34px | 600 | Audience count (`.aud-n`) |
+| 28px | 600, −.03em | Stat values (`.stat .value`), balances |
+| 26px | 600, −.025em | Page title (`.ph h1`) |
+| 24px | 600, −.02em | Record title (`.dhead h1`) |
+| 20–22px | 600 | Detail stats, KPI tiles (`.dstat .v`, `.sec-stats b`) |
+| 16–18px | 600 | Dialog titles, queue item titles, inbox headers |
+| 14.5px | 600 | Card headings (`.card-h h2`) |
+| **14px** | 400 | Body |
+| 13.5px | 500 | Buttons, tabs, nav, dense body |
+| 13px | 400–500 | Menus, lists, form labels, meta rows |
+| **12.5px** | 400 | Secondary text (`.sub`), help, errors, mono |
+| 12px | 500 | Badges, table headers, counters |
+| 11–11.5px | 600, uppercase, +.07em, `--muted` | Section labels (`.aside-h`, `.nav-group-label`, `.menu-title`), `kbd` |
+
+12.5px and 12px are the most used sizes in the kit. Most of the interface is secondary information, so keep body copy short and push detail into `.sub` lines.
+
+## Weights
+
+- **400**: body and secondary text
+- **500**: interactive text (buttons, nav, tabs, labels), `.strong`, emphasised table values
+- **600**: headings, numbers you’re meant to read first, section labels
+- **700**: only the site preview and digest
+
+## Numbers
+
+Every column or tile that shows figures uses `font-variant-numeric: tabular-nums` (`.num`, `.stat .value`, `.pence`, pager, counters) so digits line up. Money is shown with `.pence` and an optional `.cur` currency suffix.
+
+## Letter-spacing
+
+Large headings tighten (−.015em to −.035em). Uppercase labels loosen (+.07em). Body text is left alone.
+
+## Do and don’t
+
+- **Do** use sentence case for headings, buttons and labels: “Invite member”, not “Invite Member”.
+- **Do** use `.mono` for anything someone might copy exactly, such as slugs, keys, IDs, email events and URLs.
+- **Don’t** add a new size. Pick the nearest one from the scale.
+- **Don’t** bold whole sentences. Bold the one fact that matters (“**41 failed sign-ins** from…”).

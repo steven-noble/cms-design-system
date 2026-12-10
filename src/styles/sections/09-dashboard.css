@@ -1,0 +1,25 @@
+/* ---------- Dashboard ---------- */
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-bottom:14px}
+.stat{padding:16px 18px}
+.stat .label{color:var(--muted);font-size:13px}
+.stat .value{font-size:28px;font-weight:600;letter-spacing:-.03em;margin:6px 0 4px;font-variant-numeric:tabular-nums}
+.stat .foot{display:flex;align-items:center;gap:6px;font-size:12.5px;color:var(--muted)}
+.delta{display:inline-flex;align-items:center;gap:2px;font-weight:500}
+.delta svg.i{width:13px;height:13px}
+.delta.up{color:var(--green-fg)} .delta.down{color:var(--red-fg)}
+.dash-grid{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:14px;margin-bottom:14px}
+.chart-wrap{padding:14px 18px 10px}
+.chart{width:100%;height:auto;display:block}
+.chart .grid{stroke:var(--border);stroke-dasharray:3 4}
+.chart .axis{fill:var(--muted);font:11px Inter,sans-serif}
+.chart .bar-a{fill:var(--text)}
+.chart .bar-b{fill:var(--border-strong)}
+.legend{display:flex;gap:16px;font-size:12.5px;color:var(--muted)}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.legend i{width:9px;height:9px;border-radius:2px;display:inline-block}
+.list{list-style:none;margin:0;padding:6px}
+.list li a,.list li button{display:flex;align-items:center;gap:12px;width:100%;padding:9px 12px;border:0;border-radius:8px;background:none;color:inherit;font:inherit;text-align:left;text-decoration:none;cursor:pointer}
+.list li a:hover,.list li button:hover{background:var(--hover)}
+.list .grow{flex:1;min-width:0}
+.list .grow div{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.list .n{font-weight:600;font-variant-numeric:tabular-nums;min-width:28px;text-align:right}

@@ -1,0 +1,15 @@
+/* ---------- Settings ---------- */
+.set-main{display:grid;gap:14px;min-width:0;align-content:start}
+.set-sec{scroll-margin-top:76px}
+.card-h p.sub{margin:2px 0 0}
+.toc{display:grid;gap:1px;margin-top:8px}
+.toc a{padding:6px 8px;border-radius:6px;color:var(--text-2);font-size:13.5px;text-decoration:none}
+.toc a:hover{background:var(--hover);color:var(--text)}
+#setPreview .browser{box-shadow:none}
+.s-mini-body{padding:26px;background:var(--s-soft);color:var(--s-muted);font-size:13px;text-align:center}
+.s-banner{padding:8px 16px;background:var(--s-text);color:#fff;font-size:13px;text-align:center}
+.s-logo-img{width:22px;height:22px;border-radius:5px;object-fit:cover}
+.s-foot-links{display:flex;gap:14px}
+@media (max-width:1100px){.dstats{grid-template-columns:repeat(2,minmax(0,1fr))}.facts{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:700px){.mdlg{grid-template-columns:1fr}.mdlg-img{min-height:200px;border-right:0;border-bottom:1px solid var(--border)}.mdlg-side{max-height:none}.mgrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;padding:10px}}
+@media (max-width:560px){.facts{grid-template-columns:1fr}.dhead .ph-actions{width:100%}.dhead .ph-actions .btn{flex:1}.dhead .ph-actions .icon-btn{flex:none}}

@@ -1,0 +1,9 @@
+/* ---------- Announcements ---------- */
+.aud-n{margin-top:6px;font-size:34px;font-weight:600;line-height:1.1;letter-spacing:-.03em}
+.aud-av{display:flex;flex-wrap:wrap;align-items:center;gap:4px;margin-top:12px}
+.mail{overflow:hidden;border:1px solid var(--border);border-radius:10px;background:var(--surface)}
+.mail-h{display:grid;gap:4px;padding:12px 14px;border-bottom:1px solid var(--border);font-size:13px}
+.mail-s{font-size:14.5px;font-weight:600}
+.mail-b{max-height:360px;padding:14px;overflow:auto;font-size:14px}
+.notif{display:flex;align-items:flex-start;gap:12px;margin-bottom:12px;padding:12px;border:1px solid var(--border);border-radius:12px;background:var(--surface);box-shadow:var(--shadow)}
+.notif b{font-weight:600}

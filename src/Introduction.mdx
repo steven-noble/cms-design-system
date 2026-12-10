@@ -1,0 +1,22 @@
+import { Meta } from '@storybook/blocks';
+
+<Meta title="Introduction" />
+
+# Admin Kit design system
+
+The components from `source/admin-kit.html`, split out one by one.
+
+- **Foundations**: colour tokens, type scale and the icon set.
+- **Components**: primitives such as buttons, inputs, badges, menus and dialogs.
+- **Patterns**: larger pieces built from the primitives, such as data tables, timelines, boards and the page-builder blocks.
+- **Screens**: the pieces specific to one admin area, such as inbox, payments, analytics, form builder and site builder, each with a full-screen story.
+- **Layout**: the sidebar, the top bar and full-page compositions.
+
+Start with **Design System / Overview** for colours, type, spacing, motion, accessibility and writing guidelines, and **Contributing** for how to add components.
+
+## How it's built
+
+- Components are plain functions that return HTML strings (`@storybook/html`), so the original markup carries over unchanged.
+- Styles live in `src/styles/sections/*.css`. They're split straight from the original stylesheet in source order, so the cascade is the same.
+  Run `npm run extract:css` to regenerate them after you update `source/admin-kit.html`. That overwrites the section files.
+- Use the **Theme** toolbar button to switch between light, dark and system. It sets `data-theme` on `<html>`, the same way the kit does.

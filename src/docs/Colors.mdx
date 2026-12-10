@@ -1,0 +1,85 @@
+import { Meta, ColorPalette, ColorItem } from '@storybook/blocks';
+
+<Meta title="Design System/Colours" />
+
+# Colours
+
+Every colour in the admin UI comes from a token on `:root` in `sections/00-tokens.css`. Light is the default. Dark applies from `prefers-color-scheme` unless the user forces a theme with `data-theme="light|dark"` on `<html>`. The swatches below follow the **Theme** toolbar.
+
+## Surfaces
+
+<ColorPalette>
+  <ColorItem title="Page" subtitle="--bg" colors={{ bg: 'var(--bg)' }} />
+  <ColorItem title="Surfaces" subtitle="cards, inset areas, hover" colors={{ surface: 'var(--surface)', 'surface-2': 'var(--surface-2)', hover: 'var(--hover)' }} />
+  <ColorItem title="Borders" subtitle="hairline and emphasised" colors={{ border: 'var(--border)', 'border-strong': 'var(--border-strong)' }} />
+</ColorPalette>
+
+## Text
+
+<ColorPalette>
+  <ColorItem title="Text" subtitle="primary → faintest" colors={{ text: 'var(--text)', 'text-2': 'var(--text-2)', muted: 'var(--muted)', faint: 'var(--faint)' }} />
+  <ColorItem title="Accent" subtitle="inverts per theme" colors={{ accent: 'var(--accent)', 'accent-fg': 'var(--accent-fg)', danger: 'var(--danger)' }} />
+</ColorPalette>
+
+| Token | Use for | Don’t use for |
+| --- | --- | --- |
+| `--text` | Headings, values, primary labels | |
+| `--text-2` | Body copy, table cells, nav items | |
+| `--muted` | Secondary lines (`.sub`), help text, table headers, section labels, counts, placeholders, chart axes | |
+| `--faint` | Icons and decoration only: search and breadcrumb icons, drag handles, chevrons, diff arrows | Any text. It’s tuned to 3:1, which is enough for icons but not for words |
+
+## Status tones
+
+Each tone is a background and foreground pair. Use them together (`.tone-green` and so on) and never mix a `-fg` with a different tone’s `-bg`.
+
+<ColorPalette>
+  <ColorItem title="Green" subtitle="success, live, paid, up" colors={{ bg: 'var(--green-bg)', fg: 'var(--green-fg)' }} />
+  <ColorItem title="Amber" subtitle="pending, draft, warning, needs work" colors={{ bg: 'var(--amber-bg)', fg: 'var(--amber-fg)' }} />
+  <ColorItem title="Red" subtitle="failed, banned, overdue, down" colors={{ bg: 'var(--red-bg)', fg: 'var(--red-fg)' }} />
+  <ColorItem title="Blue" subtitle="info, open, scheduled, new" colors={{ bg: 'var(--blue-bg)', fg: 'var(--blue-fg)' }} />
+  <ColorItem title="Grey" subtitle="neutral, archived, type labels" colors={{ bg: 'var(--grey-bg)', fg: 'var(--grey-fg)' }} />
+</ColorPalette>
+
+In dark mode the tone backgrounds are translucent (`rgba(…, .12)`), so they tint whatever surface they sit on. Contrast figures below are measured against `--surface`.
+
+## Analytics series
+
+Defined next to the analytics CSS in `02-layout.css`, not in the token file, with their own dark values.
+
+<ColorPalette>
+  <ColorItem title="Series" subtitle="--an-1 visitors, --an-2 views" colors={{ 'an-1': 'var(--an-1)', 'an-2': 'var(--an-2)' }} />
+</ColorPalette>
+
+Retention cells mix `--an-1` into `--surface` with `color-mix()`, so the heat scale works in both themes. The mix is capped at 80% and the text stays `--text`, which keeps every cell at 4.5:1 or better (5.58:1 light, 4.88:1 dark at the darkest).
+
+## Intentional exceptions
+
+- **Site preview (`.site`).** The public-site preview uses its own fixed light palette (`--s-text`, `--s-muted`, `--s-line`, `--s-soft`) because it shows the customer’s site, not the admin. It stays light in dark mode.
+- **Email digest (`.dg`).** Uses literal hex values because email clients don’t get CSS variables or the admin’s theme.
+- **Stripe mark.** `#635bff` is Stripe’s brand colour.
+
+## Contrast
+
+Measured with the WCAG 2.1 formula against the token values in this repo. Text needs 4.5:1. Icons and other non-text UI need 3:1.
+
+| Pair | Light | Dark | Requirement |
+| --- | --- | --- | --- |
+| `--text` on `--surface` | 17.72 | 18.07 | Text: pass |
+| `--text-2` on `--surface` | 10.44 | 12.76 | Text: pass |
+| `--muted` on `--surface` | 5.28 | 7.36 | Text: pass |
+| `--muted` on `--bg` | 4.93 | 7.76 | Text: pass |
+| `--muted` on `--surface-2` | 4.80 | 6.91 | Text: pass |
+| `--muted` on `--hover` | 4.68 | 6.63 | Text: pass |
+| `--faint` on `--surface` | 3.38 | 3.90 | Icons: pass |
+| `--faint` on `--hover` (lowest) | 3.00 | 3.51 | Icons: pass |
+| `--accent-fg` on `--accent` | 16.97 | 19.06 | Text: pass |
+| white on `--danger` | 4.83 | 4.83 | Text: pass |
+| green fg / bg | 5.40 | 9.03 | Text: pass |
+| amber fg / bg | 5.20 | 9.36 | Text: pass |
+| red fg / bg | 6.05 | 6.10 | Text: pass |
+| blue fg / bg | 5.57 | 6.35 | Text: pass |
+| grey fg / bg | 7.03 | 6.41 | Text: pass |
+
+Status tones were measured before the token change and are unaffected by it.
+
+If you change a token, re-check every pair against all four light surfaces (`--surface`, `--bg`, `--surface-2`, `--hover`), because table headers, toolbars and hovered rows put text on each of them.

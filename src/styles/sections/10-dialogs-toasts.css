@@ -1,0 +1,20 @@
+/* ---------- Dialogs & toasts ---------- */
+dialog{border:1px solid var(--border);border-radius:14px;background:var(--surface);color:var(--text);padding:0;box-shadow:var(--shadow);width:min(440px,calc(100vw - 32px))}
+dialog::backdrop{background:rgba(0,0,0,.45);backdrop-filter:blur(2px)}
+.dlg{padding:22px}
+.dlg h3{margin:0 0 6px;font-size:16px;font-weight:600}
+.dlg p{margin:0 0 20px;color:var(--muted)}
+.dlg-actions{display:flex;justify-content:flex-end;gap:8px}
+.palette{width:min(560px,calc(100vw - 32px));margin-top:12vh}
+.pal-input{display:flex;align-items:center;gap:10px;padding:0 14px;border-bottom:1px solid var(--border);color:var(--muted)}
+.pal-input input{flex:1;height:50px;border:0;background:none;color:var(--text);font:15px Inter,sans-serif;outline:none}
+.pal-list{list-style:none;margin:0;padding:6px;max-height:360px;overflow:auto}
+.pal-list .grp{padding:8px 10px 4px;font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.07em;color:var(--muted)}
+.pal-list button{display:flex;align-items:center;gap:10px;width:100%;padding:9px 10px;border:0;border-radius:8px;background:none;color:var(--text-2);font:inherit;text-align:left;cursor:pointer}
+.pal-list button svg{color:var(--muted)}
+.pal-list button.on{background:var(--hover);color:var(--text)}
+.pal-list .hint{margin-left:auto;color:var(--muted);font-size:12px}
+.pal-empty{padding:28px;text-align:center;color:var(--muted)}
+#toasts{position:fixed;right:20px;bottom:20px;display:grid;gap:8px;z-index:80}
+.toast{display:flex;align-items:center;gap:9px;padding:10px 14px;border-radius:10px;background:var(--accent);color:var(--accent-fg);font-weight:500;font-size:13.5px;box-shadow:var(--shadow);animation:pop .15s ease-out;transition:opacity .25s,transform .25s}
+.toast.out{opacity:0;transform:translateY(6px)}

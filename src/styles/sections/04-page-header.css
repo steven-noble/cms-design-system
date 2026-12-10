@@ -1,0 +1,6 @@
+/* ---------- Page header ---------- */
+.ph{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;margin-bottom:22px;flex-wrap:wrap}
+.ph h1{margin:0;font-size:26px;line-height:1.2;font-weight:600;letter-spacing:-.025em}
+.ph p{margin:6px 0 0;color:var(--muted)}
+.ph-actions{display:flex;gap:8px;flex-wrap:wrap}
+.presets{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}

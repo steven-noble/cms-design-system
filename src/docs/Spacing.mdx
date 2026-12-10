@@ -1,0 +1,60 @@
+import { Meta } from '@storybook/blocks';
+
+<Meta title="Design System/Spacing" />
+
+# Spacing
+
+There are no spacing variables. The kit uses a consistent set of pixel values, which are listed here in order of how often they appear in the CSS.
+
+## Gap scale
+
+| Value | Typical use |
+| --- | --- |
+| 1–3px | Stacked label + sub line, tab and segmented-control tracks |
+| 4px | Badge groups, tight inline groups |
+| 6px | Icon + label inside small controls, chip rows, list items |
+| **8px** | Default gap between controls (toolbars, button groups, dialog actions) |
+| **10px** | Icon + text in nav, list rows, avatars beside names |
+| 12px | Card header contents, toolbar groups, board columns |
+| **14px** | Gap between cards in a grid (`.stats`, `.dash-grid`, `.roles`) |
+| 16px | Larger layout gaps (split views, form-builder columns) |
+| 18px | Vertical gap between form fields (`.fields`: 18px rows × 16px columns) |
+| 20px | Main column ↔ sidebar (`.edit`, `.fb-wrap`) |
+
+## Padding
+
+| Element | Padding |
+| --- | --- |
+| Page content (`.content`) | 32px (16px under 900px) |
+| Card body (`.pad`, `.card.pad`) | 18px |
+| Card header (`.card-h`) | 14px 18px |
+| Table cell | 11px 14px; header 9px 14px |
+| Toolbar | 12px |
+| Button | 0 13px at 34px height; 0 10px at 28px |
+| Input | 0 11px at 34px height |
+| Dialog body (`.dlg`) | 22px |
+| Menu | 5px outer, 7px 9px per item |
+| Stat tile | 16px 18px |
+
+## Control heights
+
+| Height | Controls |
+| --- | --- |
+| 46px | Large title input (`.input-lg`) |
+| **34px** | Default button, input, select, radio box, sidebar search |
+| 30px | Chips, feature-state segmented control |
+| **28px** | Small button (`.btn-sm`), small select |
+| 26px | Segmented control buttons |
+| 22px | Badges, permission levels |
+| 20px | Switch track, small badges in trees and boards |
+
+## Rhythm
+
+- Page header (`.ph`) sits 22px above the content. Detail headers (`.dhead`) sit 18px above.
+- Cards stack with a 14px gap. Use `.stack` (16px) for a single column of cards in an editor.
+- Inside a card, separate groups with a 1px `--border` rule, not more padding.
+
+## Don’t
+
+- Don’t add margin to components themselves. Let the parent grid’s `gap` space them.
+- Don’t use values that aren’t in the scale above (for example 15px or 25px).

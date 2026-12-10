@@ -1,0 +1,47 @@
+import { Meta } from '@storybook/blocks';
+
+<Meta title="Design System/Layout & Grid" />
+
+# Layout & grid
+
+All layout uses CSS grid with `minmax(0, 1fr)` columns. The `0` minimum stops long content (URLs, emails, tables) from pushing columns wider than their share.
+
+## App shell
+
+```
+.app       grid: 252px sidebar | minmax(0,1fr)
+.sidebar   sticky, full height
+.topbar    sticky, 56px, blurred background
+.content   padding 32px, max-width 1320px
+```
+
+Under 900px the sidebar becomes an off-canvas drawer (`.app.nav-open`) with a scrim, and the menu button (`.only-mobile`) appears.
+
+## Page templates
+
+| Class | Columns | Used for |
+| --- | --- | --- |
+| `.edit` | `minmax(0,1fr) 300px`, gap 20 | Any editor with a sticky side column (`.edit-aside`, top 76px) |
+| `.fb-wrap` | `minmax(0,1fr) 400px` | Form builder with live preview |
+| `.queue` | `280px minmax(0,1fr)` | Moderation queue |
+| `.inbox` | `340px minmax(0,1fr)` (380px for conversations) | Inbox, conversations |
+| `.tax` | `minmax(300px,380px) minmax(0,1fr)` | Taxonomy tree + editor |
+| `.sec-grid` | `minmax(0,1fr) 300px` | Account security |
+| `.dash-grid` | `1.7fr 1fr` | Chart beside a list |
+
+## Repeating grids
+
+| Class | Columns |
+| --- | --- |
+| `.stats`, `.dstats`, `.roles` | 4 equal → 2 at 1100px → 1 or 2 on phones |
+| `.sec-stats`, `.sub-kpis` | 5 equal → 3 → 2 |
+| `.fields` | 2 columns; `.field` spans both, `.field.half` spans one |
+| `.mgrid` | `repeat(auto-fill, minmax(170px, 1fr))` |
+| `.ct-grid` | `repeat(auto-fill, minmax(230px, 1fr))` |
+| `.board` | Auto columns, scrolls sideways; collapsed columns are 44px |
+
+Use `auto-fill` with a `minmax()` floor for anything that is a collection of tiles. Use fixed column counts for things that should line up as a row of numbers.
+
+## Split views on small screens
+
+Two-pane views (inbox, conversations) collapse to one pane under 900px. Each one uses a `.has-sel` class to show either the list or the selected item, with a back button in the item header.

@@ -1,0 +1,31 @@
+import { Meta } from '@storybook/blocks';
+
+<Meta title="Design System/Shape" />
+
+# Shape
+
+The only radius token is `--radius: 10px`, used for cards. The other radii follow a scale where the radius grows with the size of the element.
+
+| Radius | Elements |
+| --- | --- |
+| 50% | Avatars, status dots, switch knob, stepper dots |
+| 999px | Badges, chips, tag chips, counts, pills |
+| 20px | Site-preview CTA block |
+| 14px | Dialogs, site-preview cards and figures |
+| 12px | Browser frame, notification preview, offer preview |
+| **10px** (`--radius`) | Cards, menus, toasts, tiles, alerts, board columns |
+| 9px | Segmented-control track, inset summaries, form-builder rows |
+| **8px** | Buttons, inputs, selects, list rows, dropzones, rich-text editor |
+| 7px | Nav items, block icons, queue and list items |
+| 6px | Segmented-control buttons, menu items, skeletons, rich-text toolbar buttons |
+| 5px | `kbd`, the sidebar mark, thumbnails |
+| 2–4px | Chart bars, tree toggles, focus marks |
+
+## Nesting
+
+When one rounded shape sits inside another, the inner radius is smaller by about the padding between them. For example, the segmented control has a 9px track with 3px padding, so its buttons are 6px. Keep to this when you add nested containers, or the corners will look uneven.
+
+## Edges
+
+- Content flush to a card edge (rich-text editor, code block, table) inherits the card radius on its outer corners: `border-radius: 0 0 var(--radius) var(--radius)`.
+- Every container gets a 1px `--border`. Use a shadow only for raised elements (see Shadows).

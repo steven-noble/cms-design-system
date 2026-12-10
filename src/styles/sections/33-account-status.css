@@ -1,0 +1,12 @@
+/* account status */
+.btn-danger-solid:disabled{background:var(--danger);color:#fff;opacity:.35;cursor:not-allowed}
+.diff ins.plain{color:var(--text-2)}
+.acct-now{margin-top:10px}
+.acct-help{margin:8px 0 0;font-size:12.5px}
+.acct-dl{margin-top:12px}
+.acct-btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.acct-danger{margin-top:14px;padding-top:14px;border-top:1px solid var(--border)}
+.acct-list{display:grid;gap:10px;margin:0;padding:0;list-style:none;font-size:13.5px}
+.acct-list li{display:flex;gap:10px}
+.acct-list svg{flex:none;width:16px;height:16px;margin-top:2px;color:var(--muted)}
+.acct-list b{font-weight:600}

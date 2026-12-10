@@ -1,0 +1,8 @@
+/* sitemap + posts */
+.sm-blog{display:flex;align-items:center;gap:12px;margin-top:14px;padding:14px 18px;font-size:13.5px;color:var(--text-2)}
+.sm-blog>svg{flex:none;width:18px;height:18px;color:var(--muted)}
+.sm-blog>span{flex:1}
+.sm-blog b{color:var(--text);font-weight:600}
+.sm-posts{gap:4px;text-decoration:none}.sm-posts svg{width:12px;height:12px}
+.po-view{display:inline-flex;align-items:center;gap:4px;margin-left:10px;color:var(--muted);text-decoration:none}
+.po-view svg{width:13px;height:13px}

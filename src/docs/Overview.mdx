@@ -1,0 +1,51 @@
+import { Meta } from '@storybook/blocks';
+
+<Meta title="Design System/Overview" />
+
+# Design system overview
+
+Admin Kit is a single, dependency-free stylesheet with a small set of HTML conventions. Each value in it is defined once:
+
+- colour lives in the theme tokens on `:root`
+- everything else (size, spacing, radius, motion) is a fixed scale written directly in the component CSS
+
+These pages describe that scale as it is in `src/styles/sections/`, so you can extend the kit without drifting from it.
+
+## Guides
+
+| Page | What it covers |
+| --- | --- |
+| **Colours** | Theme tokens, status tones, chart and site-preview palettes, contrast |
+| **Typography** | Font stack, the type scale actually in use, numerals |
+| **Spacing** | Gap and padding steps, component spacing |
+| **Shape** | Border radius scale |
+| **Shadows** | Elevation, focus ring, inset borders |
+| **Layout & Grid** | App shell, page grids, auto-fill grids |
+| **Breakpoints** | Media and container queries |
+| **Animations** | Durations, keyframes, reduced motion |
+| **Icons** | The 80-icon set and how to use it |
+| **Accessibility** | Focus, ARIA patterns, contrast results, checklist |
+| **Content & voice** | How the kit writes labels, help text and errors |
+
+## Token → component map
+
+| Token | Used by |
+| --- | --- |
+| `--surface`, `--border`, `--radius` | Card, Dialog, Menu, Table, every panel |
+| `--surface-2` | Table headers, toolbars, segmented control track, inset areas |
+| `--hover` | Rows, menu items, nav items, ghost buttons |
+| `--accent` / `--accent-fg` | Primary button, active chip, toast |
+| `--muted` | Secondary text, labels, counts, placeholders, axes |
+| `--faint` | Icons and decoration only |
+| `--ring` | Every focus state (3px ring) |
+| `--{green,amber,red,blue,grey}-{bg,fg}` | Badge tones, alerts, deltas, callouts |
+| `--danger` | Destructive solid buttons, error toasts |
+| `--shadow` | Menus, dialogs, toasts, hover lift on tiles and cards |
+| `--an-1`, `--an-2` | Analytics series (lines, keys, retention heat) |
+
+## Principles
+
+1. **Tokens for colour, scale for everything else.** Never hard-code a colour in component CSS. The two intentional exceptions are covered in Colours.
+2. **Both themes, always.** Every story should look right with the Theme toolbar set to Light, Dark and System.
+3. **Plain HTML first.** Components are HTML strings with semantic elements and ARIA state attributes. Styling hooks onto `aria-pressed`, `aria-selected` and `aria-checked` wherever possible, so state and appearance can’t drift apart.
+4. **Dense but calm.** It’s an admin tool: 14px base text, 34px controls, 1px borders, and very little colour outside status.

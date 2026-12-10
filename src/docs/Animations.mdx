@@ -1,0 +1,64 @@
+import { Meta } from '@storybook/blocks';
+
+<Meta title="Design System/Animations" />
+
+# Animations
+
+Motion in the kit is short and quiet. It shows that something changed, and nothing moves just for decoration.
+
+## Durations
+
+| Duration | Where | Count in CSS |
+| --- | --- | --- |
+| **.12s** | Default for hover and state changes: background, border, box-shadow, opacity | 17 |
+| .15s | Switch knob, nav chevron, block chevron, toast enter | 5 |
+| .2s | Mobile sidebar slide, browser-frame width | 2 |
+| .25s | Toast exit | 2 |
+| 1.4s | Skeleton shimmer (loop) | 1 |
+| 2s | “Online now” pulse (loop) | 1 |
+
+Nothing that responds to a click takes longer than 250ms.
+
+## Keyframes
+
+| Name | Effect | Used by |
+| --- | --- | --- |
+| `pop` | Fades in from 3px higher and 98% scale | Menus (.12s), toasts (.15s) |
+| `sk` | Moves a highlight across the placeholder | Skeletons |
+| `anPulse` | Growing green ring | Live visitor dot |
+
+## Easing
+
+- Enter: `ease-out` (`pop`)
+- State changes: the browser default `ease`
+- Loops: `ease` for the shimmer, `infinite`
+
+## Rules
+
+1. **Animate only `opacity`, `transform`, `background`, `border-color` and `box-shadow`.** The one layout animation, `.browser` max-width, only runs when you switch preview device.
+2. **Animate state, not presence.** Rows, cards and pages appear without animation. Only floating layers (menus, toasts) use `pop`.
+3. **Nothing auto-plays** except the skeleton shimmer while loading and the live dot.
+
+## Reduced motion
+
+`01-base.css` turns off all motion when someone asks for less:
+
+```css
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+```
+
+The durations are near-zero rather than `none`, so `animationend` and `transitionend` events still fire and nothing waiting on them gets stuck. The older targeted rules for `.sk` and `.an-live i` are still in place and do no harm.
+
+Try it in Chrome DevTools: Rendering → Emulate CSS media feature `prefers-reduced-motion: reduce`.
+
+## Loading states
+
+- While data loads, show a skeleton shaped like the content (`skeletonHTML(kind)` in the kit: list, grid, split, detail, form or dashboard). Add a visually hidden `role="status"` message and set `aria-busy="true"` on the container. (The source kit simulates this with a 220ms delay, or 1.5s on its “slow network” setting.)
+- For actions on a button, disable the button and keep its label. Don’t swap in a spinner.

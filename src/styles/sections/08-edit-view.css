@@ -1,0 +1,21 @@
+/* ---------- Edit view ---------- */
+.edit{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:20px;align-items:start}
+.edit-aside{display:grid;gap:14px;position:sticky;top:76px}
+.fields{display:grid;grid-template-columns:1fr 1fr;gap:18px 16px}
+.field{grid-column:span 2;display:grid;gap:6px;align-content:start}
+.field.half{grid-column:span 1}
+.field label{font-size:13px;font-weight:500;color:var(--text)}
+.field .req{color:var(--red-fg);margin-left:3px}
+.field .help{margin:0;font-size:12.5px;color:var(--muted)}
+.field .err{margin:0;font-size:12.5px;color:var(--red-fg);display:none}
+.field.invalid .input,.field.invalid .input-affix{border-color:var(--red-fg)}
+.field.invalid .err{display:block}
+.radios{display:flex;gap:8px;flex-wrap:wrap}
+.radio{display:flex;align-items:center;gap:8px;height:34px;padding:0 12px;border:1px solid var(--border);border-radius:8px;cursor:pointer;font-size:13.5px;color:var(--text-2)}
+.radio:has(input:checked){border-color:var(--text);color:var(--text)}
+.meta{display:grid;gap:10px;margin:0}
+.meta div{display:flex;justify-content:space-between;gap:10px;font-size:13px}
+.meta dt{color:var(--muted)}
+.meta dd{margin:0;color:var(--text-2)}
+.save-state{display:inline-flex;align-items:center;gap:7px}
+.save-state.dirty::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--amber-fg)}

@@ -1,0 +1,88 @@
+import { Meta } from '@storybook/blocks';
+
+<Meta title="Contributing" />
+
+# Contributing
+
+How to add or change components in this Storybook.
+
+## Where things go
+
+| Folder | What belongs there | Sidebar |
+| --- | --- | --- |
+| `src/components/` | Single-purpose primitives (Button, Badge, Menu) | Components |
+| `src/patterns/` | Composites of primitives used on many screens (Data Table, Timeline) | Patterns |
+| `src/screens/` | Pieces specific to one admin area (Inbox, Payments, Analytics) | Screens |
+| `src/layout/` | App chrome and full-page compositions | Layout |
+| `src/docs/` | Design-system guidance (MDX) | Design System |
+| `src/styles/sections/` | The kit’s CSS, split by section | |
+
+## Writing a component
+
+Components are plain functions that take an options object and return an HTML string:
+
+```js
+// src/components/Thing/Thing.js
+import { esc, cx } from '../../lib/html.js';
+import { icon } from '../../lib/icons.js';
+
+/** One-line description, naming the kit classes it renders (.thing). */
+export const Thing = ({ label = 'Thing', tone = 'grey', active = false } = {}) =>
+  `<span class="${cx('thing', active && 'on', `tone-${tone}`)}">${icon('tag')}${esc(label)}</span>`;
+```
+
+- **Escape every piece of user text** with `esc()`. Only parameters documented as HTML (`body`, `actions`, `control`) are inserted raw.
+- Use the kit’s existing classes. If you need new CSS, add it to the matching `sections/*.css` file, using tokens for colour and the scales in Design System for everything else.
+- Put state in ARIA attributes (`aria-pressed`, `aria-selected`, `aria-checked`) and style from them.
+- Reuse primitives (`Badge`, `Button`, `Avatar`) rather than writing their markup again.
+
+## Writing stories
+
+```js
+// src/components/Thing/Thing.stories.js
+import { Thing } from './Thing.js';
+
+export default {
+  title: 'Components/Thing',
+  tags: ['autodocs'],
+  render: Thing,
+  argTypes: { tone: { control: 'inline-radio', options: ['green', 'amber', 'red', 'blue', 'grey'] } },
+  args: { label: 'Thing' },
+};
+
+export const Default = {};
+export const Active = { args: { active: true } };
+```
+
+- Use CSF3 with `tags: ['autodocs']`.
+- Cover the states that matter: default, empty, error, disabled, long content.
+- For Screens, add one **full screen** story first, then a story for each reusable piece.
+- Use realistic, neutral sample data (no real customer names or brands).
+- Size narrow components with a decorator:
+
+  ```js
+  decorators: [(s) => `<div style="width:300px">${s()}</div>`]
+  ```
+- Small inline `<script>` blocks run in stories (Storybook re-executes them), which is how charts get hover tooltips.
+
+## Before you finish
+
+```bash
+npm run build-storybook
+```
+
+- [ ] Builds without errors
+- [ ] Looks right with the Theme toolbar set to Light and Dark
+- [ ] No violations in the Accessibility tab
+- [ ] Checked at 1280px and 390px wide
+- [ ] Added a line to **Changelog**
+
+## Updating from the source kit
+
+`source/admin-kit.html` is the original single-file kit. To pull in its CSS again:
+
+```bash
+npm run extract:css
+```
+
+This **overwrites** `src/styles/sections/`. If you’ve edited section files directly, copy those edits back into the source first, or diff after running it. Run `npm run source` to open the original kit at http://localhost:8123 and compare it side by side.

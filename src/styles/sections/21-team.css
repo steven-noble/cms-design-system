@@ -1,0 +1,22 @@
+/* ---------- Team ---------- */
+.roles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-bottom:14px}
+.role-card{display:grid;align-content:start;gap:8px;padding:16px}
+.role-card p{min-height:38px;margin:0}
+.role-card .btn{justify-self:start}
+.role-top{display:flex;align-items:baseline;justify-content:space-between}
+.perm th:not(:first-child),.perm td:not(:first-child){width:130px}
+.lvl{display:inline-flex;align-items:center;height:22px;padding:0 8px;border-radius:999px;font-size:12px;font-weight:500}
+.lvl-None{background-color:var(--grey-bg);color:var(--muted)}
+.lvl-View{background-color:var(--blue-bg);color:var(--blue-fg)}
+.lvl-Edit{background-color:var(--amber-bg);color:var(--amber-fg)}
+.lvl-Full{background-color:var(--green-bg);color:var(--green-fg)}
+select.lvl-sel{border-color:transparent;font-weight:500}
+.role-pick{display:grid;gap:8px}
+.radio.role-opt{height:auto;align-items:flex-start;padding:10px 12px}
+.role-opt>span{display:grid;gap:2px}
+.role-opt small{font-size:12.5px;color:var(--muted)}
+.invite-dlg{width:min(520px,calc(100vw - 32px))}
+@media (max-width:1100px){.roles{grid-template-columns:repeat(2,minmax(0,1fr))}.queue{grid-template-columns:1fr}.q-list{position:static;max-height:220px}}
+@media (max-width:900px){.inbox{grid-template-columns:1fr;min-height:0}.inbox.has-sel .ib-list{display:none}.inbox:not(.has-sel) .ib-view{display:none}.ib-list{border-right:0}#ibItems{max-height:none}}
+@media (max-width:700px){.q-body{grid-template-columns:minmax(0,1fr)}.q-body>*{grid-column:1/-1}}
+@media (max-width:560px){.roles{grid-template-columns:1fr}.q-actions .btn{flex:1}.q-actions .spacer{display:none}.btn kbd{display:none}.ib-send{flex-direction:column;align-items:stretch}}

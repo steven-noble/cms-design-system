@@ -1,0 +1,61 @@
+import { Meta } from '@storybook/blocks';
+
+<Meta title="Changelog" />
+
+# Changelog
+
+Notable changes to the Admin Kit design system.
+
+## 0.3.1 · 17 Nov 2026
+
+### Fixed
+
+- **Docs tables and checklists render.** MDX now uses GitHub-flavoured Markdown (`remark-gfm`), so `|` tables and `- [ ]` task lists render instead of showing as raw text.
+- **Docs follow the Theme toolbar.** Docs pages now apply the toolbar theme, so colour swatches match it. The kit’s data-table `th`/`td` styles no longer leak into docs tables.
+- Design System pages list **Overview** first.
+
+## 0.3.0 · 17 Nov 2026
+
+### Fixed
+
+- **Contrast.** Light `--muted` is now `#6b6b74` (at least 4.68:1 on every light surface). Light `--faint` is now `#8b8b93` (at least 3:1). Every readable use of `--faint` (26 rules, including section labels, counts, placeholders and chart axes) now uses `--muted`. `--faint` is for icons only.
+- **Reduced motion.** A global `prefers-reduced-motion` rule in `01-base.css` stops all animations and transitions.
+- **Skip link.** “Skip to content” is the first focusable element. `<main>` takes focus.
+- **Field errors.** `aria-invalid` and `aria-describedby` (help and error) are kept in step automatically in the source kit. The `Field` component links its label, help, error and required state.
+- **Shadow.** The undefined `--shadow-lg` is replaced with `--shadow`.
+- **Storybook components.** Public-form labels are linked to their inputs. Data-table row checkboxes and menus are named per row. Standalone inputs take an optional `label`. Checkbox menus are a labelled group.
+- **Found with axe.**
+  - Rich-text toolbar names now contain their visible text (“H2 heading”).
+  - The retention heat map no longer uses white text and is capped at 80% mix.
+  - The digest footer is now `#71717a`.
+  - The realtime feed keeps its list semantics.
+  - Form answers no longer put headings inside the `<dl>`.
+- **Result.** axe reports no WCAG 2.2 A/AA violations across all 254 stories (light), and no contrast violations in dark.
+
+## 0.2.0 · 17 Nov 2026
+
+### Added
+
+- **Screens.** Specialised components from every remaining area of the kit, each with a full-screen story and stories for its parts:
+  Moderation Queue, Inbox, Conversations, Announcements, Team & Roles, Payments, Feature Switches, Offers, Webhooks,
+  Account Security, Landing Pages & SEO, Form Builder, Leads & Email, User Hub, Subscriptions & Promoted, Analytics
+  (overview, realtime, funnels, goals, Google Search, site health, retention, email reports), Taxonomies, Site Builder
+  (all eight public-site blocks, browser frame, settings), Content Types, Custom Pages and Workflows.
+- **Design System docs.** Overview, Colours (with measured contrast), Typography, Spacing, Shape, Shadows,
+  Layout & Grid, Breakpoints, Animations, Icons, Accessibility and Content & voice. Adapted from the Find Space
+  Storybook docs and rewritten to describe this kit’s actual values.
+- **Contributing** guide and this changelog.
+- `Sparkline` pattern, `placeholderImg` and `dlRows` helpers, and an `iconName` option on `RecordHeader`.
+- `npm run source` serves the original kit for side-by-side comparison.
+
+### Documented gaps
+
+Contrast, reduced motion, the undefined `--shadow-lg`, the missing skip link and unlinked field errors were all fixed in 0.3.0.
+
+## 0.1.0 · 17 Nov 2026
+
+### Added
+
+- Storybook 8 (HTML + Vite) scaffold with a light, dark and system theme switch.
+- Kit CSS split into 40 section files in source order.
+- Foundations (colours, typography, icons), 20 primitives, 15 patterns, and layout (sidebar, topbar, app shell).

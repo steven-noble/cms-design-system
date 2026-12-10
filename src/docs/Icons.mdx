@@ -1,0 +1,61 @@
+import { Meta } from '@storybook/blocks';
+
+<Meta title="Design System/Icons" />
+
+# Icons
+
+The kit ships its own set of 80 line icons in `src/lib/icons.js`. They are drawn on a 24×24 grid in a Lucide-style outline. There is no icon font and no external library. See **Foundations / Icons** for the full gallery.
+
+## Usage
+
+```js
+import { icon } from '../lib/icons.js';
+
+`<button class="btn">${icon('plus')}New page</button>`
+```
+
+`icon(name)` returns `<svg class="i" viewBox="0 0 24 24" aria-hidden="true">…</svg>`. An unknown name renders an empty SVG rather than throwing.
+
+## Style
+
+All icons inherit from `svg.i`:
+
+```css
+svg.i { width:16px; height:16px; stroke:currentColor; fill:none;
+        stroke-width:1.75; stroke-linecap:round; stroke-linejoin:round }
+```
+
+Icons take the text colour, so they follow the theme and tone automatically. Don’t add fills.
+
+## Sizes
+
+| Size | Where |
+| --- | --- |
+| 12–13px | Inside badges, deltas, diffs, small meta lines |
+| 14–15px | Segmented controls, block icons, menu items in dense lists |
+| **16px** | Default: buttons, nav, menus, inputs |
+| 18px | Alert banners |
+| 22–24px | Empty and error states, large block icons |
+| 32px | Image placeholders in the site preview |
+
+Change the size with width and height on the parent selector (for example `.delta svg.i { width:13px; height:13px }`). Don’t scale the stroke.
+
+## Colour
+
+- Icons in buttons take the button’s text colour. Icons in nav items and menus are set to `--muted` and become `--text` on hover or when active.
+- Icons in tone contexts (badges, alerts) use `currentColor`, so they take the tone.
+- Use `--faint` for decorative or secondary icons, such as search inputs, breadcrumb separators and drag handles. It meets the 3:1 non-text minimum. Never use it for text.
+
+## Accessibility
+
+- Icons are always `aria-hidden="true"`. The text next to them carries the meaning.
+- **Icon-only buttons need `aria-label`**, for example `<button class="btn btn-ghost btn-sm icon-btn" aria-label="Actions for Ada Lovelace">`. Name the item, not just the action, when there are several on the page.
+- Don’t rely on an icon alone to show status. Badges always include a word.
+
+## Adding an icon
+
+1. Draw it on a 24×24 grid with 1.75 stroke, round caps and joins, and no fill.
+2. Add the inner SVG markup to `ICONS` with a short, generic name (`'calendar'`, not `'booking-date'`).
+3. It appears in the gallery automatically.
+
+Note: the source kit defines `link` twice. The second definition (a chain-link) is the one that’s used.

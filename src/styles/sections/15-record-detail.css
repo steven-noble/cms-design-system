@@ -1,0 +1,24 @@
+/* ---------- Record detail ---------- */
+.dhead{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:18px}
+.dhead-main{display:flex;align-items:center;gap:16px;min-width:0}
+.dhead h1{margin:0;font-size:24px;line-height:1.2;font-weight:600;letter-spacing:-.02em}
+.dhead .sub{margin:3px 0 0;font-size:13.5px}
+.avatar.lg{width:56px;height:56px;font-size:18px}
+.block-ic.lg{width:56px;height:56px;border-radius:12px}
+.block-ic.lg svg.i{width:24px;height:24px}
+.badges{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.dstats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-bottom:18px}
+.dstat{padding:14px 16px}
+.dstat .label{font-size:12.5px;color:var(--muted)}
+.dstat .v{margin-top:2px;font-size:20px;font-weight:600;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.tabs{display:flex;gap:4px;margin-bottom:16px;border-bottom:1px solid var(--border);overflow-x:auto}
+.tabs button{display:flex;align-items:center;gap:6px;height:40px;padding:0 12px;margin-bottom:-1px;border:0;border-bottom:2px solid transparent;background:none;color:var(--muted);font:500 13.5px Inter,sans-serif;white-space:nowrap;cursor:pointer}
+.tabs button:hover{color:var(--text)}
+.tabs button[aria-selected="true"]{color:var(--text);border-bottom-color:var(--text)}
+.tabs .n{font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px 24px;margin:0}
+.facts dt{font-size:12.5px;color:var(--muted)}
+.facts dd{margin:3px 0 0;color:var(--text);overflow-wrap:anywhere}
+.facts a{color:inherit}
+.notes{margin-top:20px;padding-top:18px;border-top:1px solid var(--border)}
+.notes p{margin:6px 0 0;color:var(--text-2)}

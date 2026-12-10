@@ -1,0 +1,21 @@
+/* ---------- History & versions ---------- */
+.timeline{list-style:none;margin:0;padding:4px 18px 8px}
+.timeline>li{display:grid;grid-template-columns:24px minmax(0,1fr);gap:10px;padding:11px 0;border-bottom:1px solid var(--border)}
+.timeline>li:last-child{border-bottom:0}
+.avatar.xs{width:24px;height:24px;font-size:9.5px}
+.ev{min-width:0}
+.ev-line{font-size:13.5px;color:var(--text-2)}
+.ev-line b{font-weight:500;color:var(--text)}
+.ev-line a{font-weight:500;color:var(--text)}
+.diff{list-style:none;margin:6px 0 0;padding:0;display:grid;gap:3px;font-size:12.5px}
+.diff li{display:flex;align-items:center;flex-wrap:wrap;gap:6px;color:var(--muted)}
+.diff del{color:var(--red-fg)}
+.diff ins{color:var(--green-fg);text-decoration:none}
+.diff svg.i{width:12px;height:12px;color:var(--faint)}
+.pad-s{margin:0;padding:14px 18px}
+.versions{list-style:none;margin:0;padding:2px 18px 6px}
+.versions li{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px solid var(--border)}
+.versions li:last-child{border-bottom:0}
+.versions b{font-weight:600}
+.versions .badge{height:20px;margin-left:8px}
+.clip{display:inline-block;max-width:260px;overflow:hidden;text-overflow:ellipsis;vertical-align:bottom;color:var(--muted)}

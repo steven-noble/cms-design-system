@@ -1,0 +1,9 @@
+/* ---------- Menus ---------- */
+.menu{position:fixed;z-index:60;min-width:190px;padding:5px;background:var(--surface);border:1px solid var(--border);border-radius:10px;box-shadow:var(--shadow);animation:pop .12s ease-out}
+.menu-title{padding:6px 9px 4px;font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.07em;color:var(--muted)}
+.menu button,.menu-check{display:flex;align-items:center;gap:9px;width:100%;padding:7px 9px;border:0;border-radius:6px;background:none;color:var(--text-2);font:500 13px Inter,sans-serif;text-align:left;cursor:pointer}
+.menu button:hover,.menu-check:hover{background:var(--hover);color:var(--text)}
+.menu button svg{color:var(--muted)}
+.menu .danger,.menu .danger svg{color:var(--red-fg)}
+.menu hr{border:0;border-top:1px solid var(--border);margin:4px 0}
+@keyframes pop{from{opacity:0;transform:translateY(-3px) scale(.98)}to{opacity:1;transform:none}}

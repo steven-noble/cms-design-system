@@ -1,0 +1,36 @@
+/* ---------- Payments ---------- */
+.pay-sub{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.stripe-mark{display:inline-grid;place-items:center;width:18px;height:18px;border-radius:5px;background:#635bff;color:#fff;font:700 11px Inter,sans-serif}
+.pay-chart{position:relative}
+.chart .hit{fill:transparent;cursor:crosshair}
+.pay-chart.hovering .bar-a{opacity:.35}
+.pay-chart.hovering .bar-a.on{opacity:1}
+.ctip{position:absolute;top:6px;z-index:5;min-width:120px;padding:8px 10px;border:1px solid var(--border);border-radius:8px;background:var(--surface);box-shadow:var(--shadow);font-size:12.5px;pointer-events:none;white-space:nowrap}
+.ctip .strong{font-size:15px;font-variant-numeric:tabular-nums}
+.data-table{border-top:1px solid var(--border)}
+.data-table summary{padding:10px 18px;color:var(--muted);font-size:13px;cursor:pointer}
+.data-table summary:hover{color:var(--text)}
+.data-table .table-wrap{max-height:260px;overflow:auto;border-top:1px solid var(--border)}
+.bal{display:grid;gap:16px}
+.bal-v{font-size:28px;font-weight:600;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.bal-v.sm{font-size:18px}
+.bal-next{display:flex;gap:10px;padding-top:14px;border-top:1px solid var(--border)}
+.bal-next svg.i{margin-top:2px;color:var(--muted)}
+.hbars{display:grid;gap:12px;margin:0;padding:16px 18px;list-style:none}
+.hbars li{display:grid;grid-template-columns:96px minmax(0,1fr) 40px;align-items:center;gap:12px;font-size:13px}
+.hb-l{color:var(--text-2)}
+.hb-t{height:8px;border-radius:4px;background:var(--surface-2)}
+.hb-f{display:block;height:100%;min-width:2px;border-radius:4px;background:var(--text)}
+.hb-v{text-align:right;font-variant-numeric:tabular-nums;color:var(--text)}
+.warn-inline{display:inline-flex;color:var(--amber-fg)}
+.warn-inline svg.i{width:13px;height:13px}
+.pence{font-variant-numeric:tabular-nums;color:var(--text);font-weight:500}
+.pence .cur{margin-left:4px;color:var(--muted);font-size:11px;font-weight:400}
+.method{display:inline-flex;align-items:center;gap:6px}
+.method svg.i{width:15px;height:15px;color:var(--muted)}
+.yn{display:inline-flex;align-items:center;gap:5px;font-size:12.5px}
+.yn svg.i{width:14px;height:14px}
+.yn.y{color:var(--green-fg)}.yn.n{color:var(--muted)}
+.due-soon{color:var(--red-fg);font-weight:500}
+.facts .i{width:15px;height:15px;vertical-align:-3px;color:var(--muted)}
+@media (max-width:560px){.hbars li{grid-template-columns:80px minmax(0,1fr) 36px}}

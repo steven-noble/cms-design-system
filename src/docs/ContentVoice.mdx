@@ -1,0 +1,71 @@
+import { Meta } from '@storybook/blocks';
+
+<Meta title="Design System/Content & voice" />
+
+# Content & voice
+
+The kit’s copy is part of the design. People use admin tools when they’re busy, often to fix something. The words should tell them what happened and what they can do next, in as few words as possible.
+
+## Voice
+
+- **Plain and direct.** “Couldn’t save. Try again.” not “An error occurred while processing your request.”
+- **Specific.** Give the number, the name and the time: “41 failed sign-ins from 185.220.101.14 across 26 accounts, 22h ago.”
+- **Calm.** Even for serious problems, state the fact and the fix. No exclamation marks.
+- **On the user’s side.** Say what the system will do for them: “We’ll redirect the old addresses.”
+
+## Mechanics
+
+| Rule | Example |
+| --- | --- |
+| UK English | colour, organise, cancelled |
+| Sentence case for everything | “Invite member”, “Roles & permissions” |
+| Curly quotes and apostrophes | “Checkout started” stopped firing · can’t |
+| Numbers as digits, with thousands separators | 3 spaces · 12,717 impressions |
+| Relative time for recent events, dates for older ones | 2h ago · 30 Sept 2026 |
+| No full stop on labels, buttons or single-line help | |
+| Full stops in multi-sentence help and messages | |
+| “·” to join short facts in one line | Wellness · £125 · by Grace Silva |
+
+## Buttons
+
+Start with a verb, and name the thing when it isn’t obvious from context.
+
+| Do | Don’t |
+| --- | --- |
+| Invite member | Submit |
+| Remove listing | Delete |
+| Send reply | OK |
+| Retry all now | Click here |
+| Keep listing | Cancel (when it means “don’t remove”) |
+
+Destructive confirmations repeat the action in the button: the dialog asks “Delete “About us”?” and the button says **Delete**.
+
+## Help text
+
+Explain the consequence, not the field:
+
+- “Used in your code, so it can’t be changed.”
+- “The same people stay in as you increase it, so nobody flips back and forth.”
+- “Leave all unticked to include every role.”
+
+## Errors
+
+Say what went wrong and what to do, and keep what the user typed.
+
+| Do | Don’t |
+| --- | --- |
+| Enter a valid email address | Invalid input |
+| Couldn’t load users. The server didn’t respond. Your changes are safe. | Error 503 |
+| Ada has no `{venue}` yet, so it would send blank. | Merge field missing |
+
+Put technical detail (request IDs, codes) in a small `.mono` line beneath the message, not in it.
+
+## Empty states
+
+Say why it’s empty and offer the next step: “No pages match. Try a different search or clear your filters.” with a **Clear filters** button.
+
+## Numbers and status
+
+- Pair a status badge with a time or reason: **Failing** · 3 attempts.
+- Deltas say what they’re compared with: “↗ 18% vs last month”.
+- For anything sensitive, say who can see it: “Private between Ben and Finn. Opening it is recorded in the activity log.”

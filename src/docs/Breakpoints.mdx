@@ -1,0 +1,30 @@
+import { Meta } from '@storybook/blocks';
+
+<Meta title="Design System/Breakpoints" />
+
+# Breakpoints
+
+The kit is desktop-first. It uses `max-width` queries that remove columns as the screen gets narrower. There are no breakpoint variables, but four widths carry nearly all of the rules. Prefer them.
+
+| Width | Uses | What changes |
+| --- | --- | --- |
+| **1100px** | 7 | 4-up stat grids go 2-up, `.dash-grid` stacks, facts go 2 columns, roles 2-up, queue stacks |
+| **900px** | 12 | Sidebar becomes a drawer, content padding 16px, `.edit` stacks, split views go single-pane, taxonomy stacks |
+| **700px** | 9 | Media dialog stacks, stepper goes vertical, board columns become swipeable, tree paths hide |
+| **560px** | 6 | Phones: form fields go one column, page actions go full width, toolbars wrap, `kbd` hints hide |
+
+Less common: 1200px (5-up stat strips go 3-up), 860px (email compose stacks), 640px (analytics tweaks), 520px (digest tiles go 2-up).
+
+## Container queries
+
+The public-site preview (`.site`) uses **container** queries (`container-type: inline-size`) at 900px and 640px. It responds to the width of the preview frame, not the browser, which is how the desktop/mobile preview toggle works without an iframe.
+
+## Hover
+
+`@media (hover: none)` reveals controls that are otherwise shown on hover, such as tree actions, the nav “add” button and form-builder row actions. Never hide something on hover alone without this fallback.
+
+## Testing
+
+- Use Storybook’s viewport toolbar at 1280, 1024, 768 and 390.
+- Check the four main widths above on any new layout.
+- Under 560px, check that primary actions are still reachable without scrolling sideways.
