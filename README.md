@@ -8,6 +8,8 @@ The system is organised around a clear component hierarchy, from foundational el
 
 Storybook provides an interactive reference for exploring components, understanding their intended usage and seeing how individual building blocks come together to form complete interfaces.
 
+## Getting Started
+
 ```bash
 npm install
 npm run storybook        # http://localhost:6006
@@ -18,8 +20,6 @@ npm run source           # original kit on http://localhost:8123 for comparison
 ## Structure
 
 ```
-source/admin-kit.html      original single-file kit (source of truth for CSS)
-scripts/extract-css.mjs    splits its <style> block into src/styles/sections/*
 src/styles/                tokens + section CSS, imported globally in .storybook/preview.js
 src/lib/                   icon set and HTML helpers
 src/foundations/           Colours, Typography, Icons
